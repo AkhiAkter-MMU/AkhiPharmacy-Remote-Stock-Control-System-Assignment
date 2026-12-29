@@ -1,10 +1,120 @@
 package Akhipharmacy;
 
+import java.util.Scanner;
+
+/**
+ * AkhiPharmacy Remote Stock Control System.
+ *
+ * This class provides the starting point for the application.
+ * It welcomes the user and displays a menu for managing pharmacy products.
+ *
+ * @version 1.0
+ */
 
 public class Main {
+	
+    /**
+     * Starts the application and handles menu selections.
+     *
+     * @param args command-line arguments
+     */	
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+		
+		
+		// Scanner allows the user to enter information.
+		Scanner scanner = new Scanner(System.in);
+		
+		// Stores the option selected by the user.
+		int choice = 0;
+		
+		
+		// Display the welcome message.
+		System.out.println("********************************");
+		System.out.println("           WELCOME              ");
+		System.out.println("              TO                ");
+		System.out.println("          AKHIPHARMACY          ");
+		System.out.println("   REMOTE STOCK CONTROL SYSTEM  ");
+		System.out.println("********************************");
+		
+		// Keep displaying the menu until the user exits.
+		do {
+			
+			System.out.println("\n****************** MAIN MANU **************");
+			System.out.println("1. Add New Product");
+			System.out.println("2. View Product");
+			System.out.println("3. Edit Product");
+			System.out.println("4. Delete Product");
+			System.out.println("5. Exit");
+			System.out.println("*********************************************");
+			
+			
+			System.out.print("Please select an option (1-5): ");
+			
+			
+			// Check whether the user entered a valid number.
+			
+			if (scanner.hasNextInt()) {
+				
+				choice = scanner.nextInt();
+			} else {
+				
+				System.out.println("Invalid input. Please enter a number between 1 and 5");
+				
+				
+				scanner.nextLine();
+				continue;
+				
+			}
+			
+			// Perform an action based on the selected option.
+            switch (choice) {
+
+                case 1:
+                    System.out.println(
+                        "You have selected: Add New Product."
+                    );
+                    break;
+
+                case 2:
+                    System.out.println(
+                        "You have selected: View Product."
+                    );
+                    break;
+
+                case 3:
+                    System.out.println(
+                        "You have selected: Edit Product."
+                    );
+                    break;
+
+                case 4:
+                    System.out.println(
+                        "You have selected: Delete Product."
+                    );
+                    break;
+
+                case 5:
+                    System.out.println(
+                        "Thank you for using AkhiPharmacy."
+                    );
+                    System.out.println("Application closed.");
+                    break;
+
+                default:
+                    System.out.println(
+                        "Invalid option. Please select a number from 1 to 5."
+                    );
+            }
+			
+				
+			
+		} while (choice != 5);
+
+        
+		// Close the Scanner when the application finishes.
+        scanner.close();
+		
 
 	}
 
