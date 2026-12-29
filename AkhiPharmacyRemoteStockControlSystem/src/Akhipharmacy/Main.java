@@ -13,6 +13,7 @@ import java.util.Scanner;
 
 public class Main {
 	
+	
     /**
      * Starts the application and handles menu selections.
      *
@@ -21,6 +22,18 @@ public class Main {
 
 	public static void main(String[] args) {
 		
+        // Create an example pharmacy product.
+        Product medicine = new Product(
+            101,
+            "Paracetamol 500 mg",
+            "Pain Relief",
+            2.50,
+            100
+        );
+
+        // Display the product information.
+        medicine.displayProduct();
+        
 		
 		// Scanner allows the user to enter information.
 		Scanner scanner = new Scanner(System.in);
