@@ -20,32 +20,64 @@ public class Product {
     private int quantity;
 
     /**
-     * Creates a product with the supplied information.
+     * Creates a pharmacy product after validating its details.
      *
-     * @param productId unique identification number
-     * @param productName name of the pharmacy product
+     * @param productId unique product identification number
+     * @param productName name of the product
      * @param category product category
-     * @param price selling price of the product
-     * @param quantity number of units available
-     */	
-    
-    public Product(int productId, String productName, String category, double price, int quantity) {
+     * @param price selling price
+     * @param quantity available stock
+     *
+     * @throws IllegalArgumentException if product details are invalid
+     */
+    public Product(int productId, String productName,
+                   String category, double price, int quantity) {
 
-    	this.productId = productId;
-    	this.productName = productName;
-    	this.category = category;
-    	this.price = price;
-    	this.quantity = quantity;
+        if (productId <= 0) {
+            throw new IllegalArgumentException(
+                "Product ID must be greater than zero."
+            );
+        }
+
+        if (productName == null || productName.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                "Product name cannot be empty."
+            );
+        }
+
+        if (category == null || category.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                "Product category cannot be empty."
+            );
+        }
+
+        if (Double.isNaN(price) || Double.isInfinite(price) || price < 0) {
+            throw new IllegalArgumentException(
+                "Product price must be a valid non-negative number."
+            );
+        }
+
+        if (quantity < 0) {
+            throw new IllegalArgumentException(
+                "Stock quantity cannot be negative."
+            );
+        }
+
+        this.productId = productId;
+        this.productName = productName.trim();
+        this.category = category.trim();
+        this.price = price;
+        this.quantity = quantity;
 }
 
     // Returns the product identification number.
-    public int getProductId() {
- return productId;
+    	public int getProductId() {
+    		return productId;
 }
 
     // Returns the product name.
     	public String getProductName() {
- return productName;
+    		return productName;
 }    
     
         // Returns the product category.
@@ -68,9 +100,15 @@ public class Product {
          *
          * @param productName new product name
          */
-        
         public void setProductName(String productName) {
-            this.productName = productName;
+
+            if (productName == null || productName.trim().isEmpty()) {
+                throw new IllegalArgumentException(
+                    "Product name cannot be empty."
+                );
+            }
+
+            this.productName = productName.trim();
         }
 
         /**
@@ -79,42 +117,49 @@ public class Product {
          * @param category new product category
          */
         public void setCategory(String category) {
-            this.category = category;
+
+            if (category == null || category.trim().isEmpty()) {
+                throw new IllegalArgumentException(
+                    "Product category cannot be empty."
+                );
+            }
+
+            this.category = category.trim();
         }
 
         /**
          * Updates the product price.
-         * Negative prices are not accepted.
          *
          * @param price new selling price
          */
-        
         public void setPrice(double price) {
 
-            if (price >= 0) {
-                this.price = price;
-            } else {
-                System.out.println("Price cannot be negative.");
+            if (Double.isNaN(price) || Double.isInfinite(price) || price < 0) {
+                throw new IllegalArgumentException(
+                    "Price must be a valid non-negative number."
+                );
             }
+
+            this.price = price;
         }
 
         /**
-         * Updates the available stock quantity.
-         * Negative quantities are not accepted.
+         * Updates the stock quantity.
          *
          * @param quantity new stock quantity
          */
-        
-        
         public void setQuantity(int quantity) {
 
-            if (quantity >= 0) {
-                this.quantity = quantity;
-            } else {
-                System.out.println("Stock quantity cannot be negative.");
+            if (quantity < 0) {
+                throw new IllegalArgumentException(
+                    "Stock quantity cannot be negative."
+                );
             }
-        }
 
+            this.quantity = quantity;
+        }
+        
+        
         /**
          * Displays the product information.
          */
