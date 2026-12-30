@@ -160,8 +160,40 @@ public class Main {
                 scanner.nextLine();
             }
         }
-    }
-	
+    } // End of readInt() method
+    
+    
+    /**
+     * Reads a decimal number safely from the keyboard.
+     *
+     * @param scanner Scanner used for input
+     * @param message Message displayed to the user
+     * @return the entered decimal number
+     */
+    public static double readDouble(Scanner scanner, String message) {
+
+        while (true) {
+
+            System.out.print(message);
+
+            if (scanner.hasNextDouble()) {
+
+                double value = scanner.nextDouble();
+
+                scanner.nextLine();
+
+                return value;
+
+            } else {
+
+                System.out.println(
+                    "Invalid input. Please enter a valid number."
+                );
+
+                scanner.nextLine();
+            }
+        }
+    } // End of readDouble() method
 	
 
 } // End of Main class
