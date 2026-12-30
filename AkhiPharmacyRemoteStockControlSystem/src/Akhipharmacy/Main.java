@@ -98,13 +98,18 @@ public class Main {
                     int quantity = readInt(scanner,"Enter Product Quantity: ");
 
                     // Create a new product.
-                    medicine = new Product(productId,productName,category,price,quantity);
-                    
+                    try {
 
-                    System.out.println("Product added successfully!");
+                        medicine = new Product(productId,productName,category,price,quantity);
 
-                    // Display the new product.
-                    medicine.displayProduct();
+                        System.out.println("Product added successfully!");
+
+                        medicine.displayProduct();
+
+                    } catch (IllegalArgumentException e) {
+
+                        System.out.println("Unable to add product: " + e.getMessage());
+                    }
                     
                     break;
 
