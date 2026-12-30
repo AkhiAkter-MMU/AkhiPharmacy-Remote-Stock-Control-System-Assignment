@@ -120,24 +120,50 @@ public class Main {
                     break;
 
                 case 3:
-                	
-                	System.out.println("*** EDIT PRODUCT ***");
 
-                    // Ask the user to enter a new price.
-                    double newPrice = readDouble(scanner,"Enter New Product Price: £");
+                    System.out.println("\n*** EDIT PRODUCT ***");
 
-                    // Ask the user to enter a new quantity.
-                    int newQuantity = readInt(scanner,"Enter New Product Quantity: ");
+                    // Check whether a product exists.
+                    if (medicine == null) {
+                        System.out.println("No product available to edit.");
+                        break;
+                    }
 
-                    // Update the product information.
-                    medicine.setPrice(newPrice);
-                    medicine.setQuantity(newQuantity);
-
-                    System.out.println("Product updated successfully!");
-
-                    // Display updated product information.
+                    System.out.println("Current product details:");
                     medicine.displayProduct();
-                    
+
+                    // Collect the updated product information.
+                    System.out.print("Enter new Product Name: ");
+                    String newName = scanner.nextLine();
+
+                    System.out.print("Enter new Product Category: ");
+                    String newCategory = scanner.nextLine();
+
+                    double newPrice = readDouble(scanner,"Enter new Product Price: £");
+
+                    int newQuantity = readInt(scanner,"Enter new Stock Quantity: ");
+
+                    // Validate all details before changing the product.
+                    try {
+
+                        Product updatedMedicine = new Product(medicine.getProductId(),newName,newCategory,newPrice,newQuantity);
+
+                        // Replace the old product only when validation succeeds.
+                        medicine = updatedMedicine;
+
+                        System.out.println("Product updated successfully!");
+
+                    } catch (IllegalArgumentException e) {
+
+                        System.out.println(
+                            "Unable to update product: " + e.getMessage()
+                        );
+
+                        System.out.println(
+                            "The original product details have been kept."
+                        );
+                    }
+
                     break;
 
                 case 4:
