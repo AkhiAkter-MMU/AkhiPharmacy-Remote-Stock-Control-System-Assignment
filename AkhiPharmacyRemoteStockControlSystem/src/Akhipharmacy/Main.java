@@ -23,13 +23,7 @@ public class Main {
 	public static void main(String[] args) {
 		
         // Create an example pharmacy product.
-        Product medicine = new Product(
-            101,
-            "Paracetamol 500 mg",
-            "Pain Relief",
-            2.50,
-            100
-        );
+        Product medicine = new Product(101, "Paracetamol 500 mg", "Pain Relief" , 2.50, 100);
 
         // Display the product information.
         medicine.displayProduct();
@@ -84,21 +78,61 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    System.out.println(
-                        "You have selected: Add New Product."
-                    );
+                	System.out.println("*** ADD NEW PRODUCT ***");
+
+                    // Read the product ID.
+                    int productId = readInt(scanner,"Enter Product ID: ");
+
+                    // Read the product name.
+                    System.out.print("Enter Product Name: ");
+                    String productName = scanner.nextLine();
+
+                    // Read the product category.
+                    System.out.print("Enter Product Category: ");
+                    String category = scanner.nextLine();
+
+                    // Read the product price.
+                    double price = readDouble(scanner,"Enter Product Price: £");
+
+                    // Read the product quantity.
+                    int quantity = readInt(scanner,"Enter Product Quantity: ");
+
+                    // Create a new product.
+                    medicine = new Product(productId,productName,category,price,quantity);
+                    
+
+                    System.out.println("Product added successfully!");
+
+                    // Display the new product.
+                    medicine.displayProduct();
+                    
                     break;
 
+                    
                 case 2:
-                    System.out.println(
-                        "You have selected: View Product."
-                    );
+                    System.out.println("You have selected: View Product.");
+                    
                     break;
 
                 case 3:
-                    System.out.println(
-                        "You have selected: Edit Product."
-                    );
+                	
+                	System.out.println("*** EDIT PRODUCT ***");
+
+                    // Ask the user to enter a new price.
+                    double newPrice = readDouble(scanner,"Enter New Product Price: £");
+
+                    // Ask the user to enter a new quantity.
+                    int newQuantity = readInt(scanner,"Enter New Product Quantity: ");
+
+                    // Update the product information.
+                    medicine.setPrice(newPrice);
+                    medicine.setQuantity(newQuantity);
+
+                    System.out.println("Product updated successfully!");
+
+                    // Display updated product information.
+                    medicine.displayProduct();
+                    
                     break;
 
                 case 4:
