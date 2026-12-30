@@ -129,6 +129,39 @@ public class Main {
         scanner.close();
 		
 
-	}
+	} // End of main() method
+	
+	 /**
+     * Reads an integer safely from the keyboard.
+     *
+     * @param scanner Scanner used for input
+     * @param message Message displayed to the user
+     * @return the entered integer
+     */
+    public static int readInt(Scanner scanner, String message) {
 
-}
+        while (true) {
+
+            System.out.print(message);
+
+            if (scanner.hasNextInt()) {
+
+                int value = scanner.nextInt();
+                scanner.nextLine();
+
+                return value;
+
+            } else {
+
+                System.out.println(
+                    "Invalid input. Please enter a whole number."
+                );
+
+                scanner.nextLine();
+            }
+        }
+    }
+	
+	
+
+} // End of Main class
