@@ -2,9 +2,12 @@ package Akhipharmacy;
 
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.io.IOException;
 
 
-/**
+
+
+/*
  * AkhiPharmacy Remote Stock Control System.
  *
  * This class provides the starting point for the application.
@@ -16,13 +19,16 @@ import java.util.ArrayList;
 public class Main {
 	
 	
-    /**
+    /*
      * Starts the application and handles menu selections.
      *
      * @param args command-line arguments
      */	
 
 	public static void main(String[] args) {
+		
+		System.out.println(
+			    "Working directory: " + System.getProperty("user.dir"));
 		
 		// Create a sample customer.
 		Customer testCustomer = new Customer(
@@ -222,7 +228,25 @@ public class Main {
 
                 case 6:
 
-                    System.out.println("\nThank you for using AkhiPharmacy.");
+                	System.out.println("\nSaving AkhiPharmacy records...");
+
+                    try {
+
+                    	ArrayList<Order> orders = new ArrayList<>();
+						FileManager.saveAll(medicine,customers,orders);
+
+                        System.out.println(
+                            "Product, customer and order records saved successfully."
+                        );
+
+                    } catch (IOException e) {
+
+                        System.out.println(
+                            "Unable to save all records: " + e.getMessage()
+                        );
+                    }
+
+                    System.out.println("Thank you for using AkhiPharmacy.");
                     System.out.println("Application closed.");
                     break;
                     
@@ -239,7 +263,29 @@ public class Main {
 			
 		} while (choice != 6);
 
-        
+		// Save pharmacy records before closing the application.
+		try {
+
+			ArrayList<Order> orders = new ArrayList<>();
+			
+			
+			FileManager.saveAll(
+		        medicine,
+		        customers,
+		        orders
+		    );
+
+		    System.out.println(
+		        "Pharmacy records saved successfully!"
+		    );
+
+		} catch (IOException e) {
+
+		    System.out.println(
+		        "Unable to save pharmacy records: " + e.getMessage()
+		    );
+		}
+		
 		// Close the Scanner when the application finishes.
         scanner.close();
 		
@@ -564,9 +610,9 @@ public class Main {
 
                 case 6:
 
-                    System.out.println(
-                        "Returning to the main menu..."
-                    );
+                    System.out.println("Thank you for using AkhiPharmacy.");
+                    System.out.println("Application closed.");
+
                     break;
 
                 default:
@@ -577,6 +623,33 @@ public class Main {
             }
 
         } while (customerChoice != 6);
+        
+     // Save pharmacy records before closing the application.
+        try {
+
+            ArrayList<Order> orders = new ArrayList<>();
+
+            Product medicine = null;
+			FileManager.saveAll(
+                medicine,
+                customers,
+                orders
+            );
+
+            System.out.println(
+                "Pharmacy records saved successfully!"
+            );
+
+        } catch (IOException e) {
+
+            System.out.println(
+                "Unable to save pharmacy records: " + e.getMessage()
+            );
+        }
+
+        // Close the Scanner when the application finishes.
+        scanner.close();
+        
     } // End of cusromerMenu() method.
     
 } // End of Main class

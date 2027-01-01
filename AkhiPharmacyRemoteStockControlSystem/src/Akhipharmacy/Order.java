@@ -197,6 +197,12 @@ public class Order {
 		public int getQuantityAt(int index) {
 		    return quantities.get(index);
 		}
+
+
+		public String getOrderId() {
+			// TODO Auto-generated method stub
+			return null;
+		}
 		
 }
 
