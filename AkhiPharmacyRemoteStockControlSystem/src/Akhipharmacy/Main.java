@@ -24,6 +24,9 @@ public class Main {
 
 	public static void main(String[] args) {
 		
+		// Stores the registered pharmacy customers.
+		ArrayList<Customer> customer = new ArrayList<>();
+		
 		
         // Create an example pharmacy product.
         Product medicine = new Product(101, "Paracetamol 500 mg", "Pain Relief" , 2.50, 100);
@@ -34,6 +37,11 @@ public class Main {
 		
 		// Scanner allows the user to enter information.
 		Scanner scanner = new Scanner(System.in);
+		
+		//Temporary open customer management for testing.
+		customerMenu(scanner, customer);
+		
+		
 		// Stores all registered pharmacy customers.
 		ArrayList<Customer> customers = new ArrayList<Customer>();
 		
@@ -281,5 +289,269 @@ public class Main {
         }
     } // End of readDouble() method
 	
+    /**
+     * Displays the customer management menu.
+     *
+     * @param scanner Scanner used for keyboard input
+     * @param customers list of registered customers
+     */
+    public static void customerMenu1(
+            Scanner scanner,
+            ArrayList<Customer> customers) {
 
+        int customerChoice = 0;
+
+        do {
+
+            System.out.println("\n====== CUSTOMER MANAGEMENT ======");
+            System.out.println("1. Add New Customer");
+            System.out.println("2. View All Customers");
+            System.out.println("3. View Specific Customer");
+            System.out.println("4. Edit Customer");
+            System.out.println("5. Delete Customer");
+            System.out.println("6. Return to Main Menu");
+
+            customerChoice = readInt(
+                scanner,
+                "Please select an option (1-6): "
+            );
+
+            switch (customerChoice) {
+
+                case 1:
+
+                    System.out.println("\n--- ADD CUSTOMER ---");
+
+                    int customerId = readInt(
+                        scanner,
+                        "Enter Customer ID: "
+                    );
+
+                    // Check whether the ID already exists.
+                    boolean exists = false;
+
+                    for (Customer customer : customers) {
+                        if (customer.getCustomerId() == customerId) {
+                            exists = true;
+                            break;
+                        }
+                    }
+
+                    if (exists) {
+                        System.out.println(
+                            "A customer with this ID already exists."
+                        );
+                        break;
+                    }
+
+                    System.out.print("Enter Customer Name: ");
+                    String customerName = scanner.nextLine();
+
+                    System.out.print("Enter Email Address: ");
+                    String email = scanner.nextLine();
+
+                    System.out.print("Enter Telephone Number: ");
+                    String telephone = scanner.nextLine();
+
+                    try {
+
+                        Customer newCustomer = new Customer(
+                            customerId,
+                            customerName,
+                            email,
+                            telephone
+                        );
+
+                        customers.add(newCustomer);
+
+                        System.out.println(
+                            "Customer added successfully!"
+                        );
+
+                    } catch (IllegalArgumentException e) {
+
+                        System.out.println(
+                            "Unable to add customer: " + e.getMessage()
+                        );
+                    }
+
+                    break;
+
+                case 2:
+
+                    System.out.println("\n--- ALL CUSTOMERS ---");
+
+                    if (customers.isEmpty()) {
+
+                        System.out.println(
+                            "No customers are currently registered."
+                        );
+
+                    } else {
+
+                        for (Customer customer : customers) {
+                            customer.displayCustomer();
+                        }
+                    }
+
+                    break;
+
+                case 3:
+
+                    System.out.println("\n--- VIEW CUSTOMER ---");
+
+                    int searchId = readInt(
+                        scanner,
+                        "Enter Customer ID: "
+                    );
+
+                    boolean found = false;
+
+                    for (Customer customer : customers) {
+
+                        if (customer.getCustomerId() == searchId) {
+
+                            customer.displayCustomer();
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (!found) {
+                        System.out.println("Customer not found.");
+                    }
+
+                    break;
+
+                case 4:
+
+                    System.out.println("\n--- EDIT CUSTOMER ---");
+
+                    int editId = readInt(
+                        scanner,
+                        "Enter Customer ID: "
+                    );
+
+                    Customer customerToEdit = null;
+
+                    for (Customer customer : customers) {
+
+                        if (customer.getCustomerId() == editId) {
+                            customerToEdit = customer;
+                            break;
+                        }
+                    }
+
+                    if (customerToEdit == null) {
+
+                        System.out.println("Customer not found.");
+                        break;
+                    }
+
+                    customerToEdit.displayCustomer();
+
+                    System.out.print("Enter New Customer Name: ");
+                    String newName = scanner.nextLine();
+
+                    System.out.print("Enter New Email Address: ");
+                    String newEmail = scanner.nextLine();
+
+                    System.out.print("Enter New Telephone Number: ");
+                    String newTelephone = scanner.nextLine();
+
+                    try {
+
+                        // Validate all changes before replacing the customer.
+                        Customer updatedCustomer = new Customer(
+                            customerToEdit.getCustomerId(),
+                            newName,
+                            newEmail,
+                            newTelephone
+                        );
+
+                        int index = customers.indexOf(customerToEdit);
+
+                        customers.set(index, updatedCustomer);
+
+                        System.out.println(
+                            "Customer updated successfully!"
+                        );
+
+                    } catch (IllegalArgumentException e) {
+
+                        System.out.println(
+                            "Unable to update customer: " + e.getMessage()
+                        );
+                    }
+
+                    break;
+
+                case 5:
+
+                    System.out.println("\n--- DELETE CUSTOMER ---");
+
+                    int deleteId = readInt(
+                        scanner,
+                        "Enter Customer ID: "
+                    );
+
+                    Customer customerToDelete = null;
+
+                    for (Customer customer : customers) {
+
+                        if (customer.getCustomerId() == deleteId) {
+                            customerToDelete = customer;
+                            break;
+                        }
+                    }
+
+                    if (customerToDelete == null) {
+
+                        System.out.println("Customer not found.");
+                        break;
+                    }
+
+                    customerToDelete.displayCustomer();
+
+                    System.out.print(
+                        "Are you sure you want to delete this customer? (yes/no): "
+                    );
+
+                    String confirmation = scanner.nextLine();
+
+                    if (confirmation.equalsIgnoreCase("yes")) {
+
+                        customers.remove(customerToDelete);
+
+                        System.out.println(
+                            "Customer deleted successfully!"
+                        );
+
+                    } else {
+
+                        System.out.println(
+                            "Customer deletion cancelled."
+                        );
+                    }
+
+                    break;
+
+                case 6:
+
+                    System.out.println(
+                        "Returning to the main menu..."
+                    );
+                    break;
+
+                default:
+
+                    System.out.println(
+                        "Invalid option. Please select 1-6."
+                    );
+            }
+
+        } while (customerChoice != 6);
+    } // End of cusromerMenu() method.
+    
+    
 } // End of Main class
