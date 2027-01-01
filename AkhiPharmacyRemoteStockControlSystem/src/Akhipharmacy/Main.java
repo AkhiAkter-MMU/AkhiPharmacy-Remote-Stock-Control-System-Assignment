@@ -24,6 +24,32 @@ public class Main {
 
 	public static void main(String[] args) {
 		
+		// Create a sample customer.
+		Customer testCustomer = new Customer(
+		    201,
+		    "Sarah Ahmed",
+		    "sarah@example.com",
+		    "07123456789"
+		);
+
+		// Create a sample pharmacy product.
+		Product testProduct = new Product(
+		    101,
+		    "Paracetamol 500 mg",
+		    "Pain Relief",
+		    2.50,
+		    100
+		);
+
+		// Create a new order for the customer.
+		Order testOrder = new Order(301, testCustomer);
+
+		// Add two units of the product to the order.
+		testOrder.addProduct(testProduct, 2);
+
+		// Display the order details.
+		testOrder.displayOrder();	
+		
 		// Stores the registered pharmacy customers.
 		ArrayList<Customer> customer = new ArrayList<>();
 		

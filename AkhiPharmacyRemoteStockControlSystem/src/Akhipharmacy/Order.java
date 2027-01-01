@@ -30,7 +30,7 @@ public class Order {
 	 * @param customer customer placing the order.
 	 * 
 	 */
-	public Order(int orderId, Customer custome) {
+	public Order(int orderId, Customer customer) {
 		
 		if (orderId <=0) {
 			throw new IllegalArgumentException("Order ID must be greater than zero");
@@ -106,8 +106,15 @@ public class Order {
 		if (quantity <= 0) {
 			throw new IllegalArgumentException("Order quantity must be greater than zero."); 
 			
-		
 		}
+		
+		   // Add the product to the order.
+	    products.add(product);
+
+	    // Store the quantity ordered.
+	    quantities.add(quantity);
+	    
+	    
 } // End of addProduct() method
 	
 	
