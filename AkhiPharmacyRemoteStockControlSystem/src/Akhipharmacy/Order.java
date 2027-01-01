@@ -168,7 +168,36 @@ public class Order {
 			System.out.println("******************************");
 			
 		}
-	
+
+		/**
+		 * Returns the number of product entries in the order.
+		 *
+		 * @return number of product entries
+		 */
+		public int getProductCount() {
+		    return products.size();
+		}
+
+		/**
+		 * Returns a product at the specified position.
+		 *
+		 * @param index position of the product
+		 * @return product at the given position
+		 */
+		public Product getProductAt(int index) {
+		    return products.get(index);
+		}
+
+		/**
+		 * Returns the quantity ordered for a product.
+		 *
+		 * @param index position of the product
+		 * @return quantity ordered
+		 */
+		public int getQuantityAt(int index) {
+		    return quantities.get(index);
+		}
+		
 }
 
 
