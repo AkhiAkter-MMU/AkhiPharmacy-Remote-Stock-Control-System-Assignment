@@ -1,6 +1,8 @@
 package Akhipharmacy;
 
 import java.util.Scanner;
+import java.util.ArrayList;
+
 
 /**
  * AkhiPharmacy Remote Stock Control System.
@@ -32,6 +34,11 @@ public class Main {
 		
 		// Scanner allows the user to enter information.
 		Scanner scanner = new Scanner(System.in);
+		// Stores all registered pharmacy customers.
+		ArrayList<Customer> customers = new ArrayList<Customer>();
+		
+		
+		
 		
 		// Stores the option selected by the user.
 		int choice = 0;
@@ -53,11 +60,12 @@ public class Main {
 			System.out.println("2. View Product");
 			System.out.println("3. Edit Product");
 			System.out.println("4. Delete Product");
-			System.out.println("5. Exit");
+			System.out.println("5. Customer Management");
+			System.out.println("6. Exit");
 			System.out.println("*********************************************");
 			
 			
-			System.out.print("Please select an option (1-5): ");
+			System.out.print("Please select an option (1-6): ");
 			
 			
 			// Check whether the user entered a valid number.
