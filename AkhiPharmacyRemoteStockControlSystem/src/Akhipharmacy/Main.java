@@ -182,12 +182,19 @@ public class Main {
                     break;
 
                 case 5:
-                    System.out.println(
-                        "Thank you for using AkhiPharmacy."
-                    );
-                    System.out.println("Application closed.");
+
+                    customerMenu(scanner, customers);
                     break;
 
+                case 6:
+
+                    System.out.println("\nThank you for using AkhiPharmacy.");
+                    System.out.println("Application closed.");
+                    break;
+                    
+                    
+                    
+                    
                 default:
                     System.out.println(
                         "Invalid option. Please select a number from 1 to 5."
@@ -205,6 +212,11 @@ public class Main {
 
 	} // End of main() method
 	
+	 private static void customerMenu(Scanner scanner, ArrayList<Customer> customers) {
+		// TODO Auto-generated method stub
+		
+	}
+
 	 /**
      * Reads an integer safely from the keyboard.
      *
