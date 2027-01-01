@@ -22,15 +22,6 @@ public class Main {
 
 	public static void main(String[] args) {
 		
-	    // Create a sample customer for testing.
-	    Customer customer = new Customer(201,"Sarah Ahmed","sarah@example.com","07123456789");
-
-	    // Display the customer information.
-	    customer.displayCustomer();
-		
-		
-		
-		
 		
         // Create an example pharmacy product.
         Product medicine = new Product(101, "Paracetamol 500 mg", "Pain Relief" , 2.50, 100);
