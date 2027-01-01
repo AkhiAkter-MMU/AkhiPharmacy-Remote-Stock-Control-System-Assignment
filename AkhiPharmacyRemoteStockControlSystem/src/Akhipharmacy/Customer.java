@@ -127,5 +127,6 @@ public class Customer {
         System.out.println("Email: " + email);
         System.out.println("Telephone: " + telephone);
         System.out.println("*******************************************");
-    }
-}
+   
+    } // End of displayCustomer() method
+} // End of Customer class
