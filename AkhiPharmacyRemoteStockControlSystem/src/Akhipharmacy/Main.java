@@ -203,7 +203,7 @@ public class Main {
 			
 				
 			
-		} while (choice != 5);
+		} while (choice != 6);
 
         
 		// Close the Scanner when the application finishes.
