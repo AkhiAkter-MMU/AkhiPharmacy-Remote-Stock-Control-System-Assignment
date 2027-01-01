@@ -553,5 +553,4 @@ public class Main {
         } while (customerChoice != 6);
     } // End of cusromerMenu() method.
     
-    
 } // End of Main class
