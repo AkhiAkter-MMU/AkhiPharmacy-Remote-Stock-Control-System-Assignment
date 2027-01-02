@@ -163,5 +163,66 @@ public class FileManager {
         saveCustomers(customers);
         saveOrders(orders);
     }
+    	
     
-}
+    /**
+     * Separates a CSV record into individual values.
+     *
+     * Handles commas and quotation marks inside quoted fields.
+     *
+     * @param line CSV record to process
+     * @return list of values from the record
+     */
+    private static ArrayList<String> parseCSV(String line) {
+
+        ArrayList<String> values = new ArrayList<String>();
+
+        StringBuilder currentValue = new StringBuilder();
+
+        boolean insideQuotes = false;
+
+        for (int i = 0; i < line.length(); i++) {
+
+            char character = line.charAt(i);
+
+            if (character == '"') {
+
+                // Two quotation marks represent one literal quote.
+                if (insideQuotes
+                        && i + 1 < line.length()
+                        && line.charAt(i + 1) == '"') {
+
+                    currentValue.append('"');
+                    i++;
+
+                } else {
+
+                    insideQuotes = !insideQuotes;
+                }
+
+            } else if (character == ',' && !insideQuotes) {
+
+                values.add(currentValue.toString());
+                currentValue.setLength(0);
+
+            } else {
+
+                currentValue.append(character);
+            }
+        }
+
+        if (insideQuotes) {
+            throw new IllegalArgumentException(
+                "CSV record contains an unclosed quotation mark."
+            );
+        }
+
+        values.add(currentValue.toString());
+
+        return values;
+    }
+    
+    
+    
+    
+}  // End of FileManager class
