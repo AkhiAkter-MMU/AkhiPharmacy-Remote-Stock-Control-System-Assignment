@@ -193,10 +193,7 @@ public class AkhiPharmacyGUI implements ActionListener {
                 break;
 
             case "Customers":
-                JOptionPane.showMessageDialog(
-                    frame,
-                    "Customer management will be added next."
-                );
+                manageCustomers();
                 break;
 
             case "Orders":
@@ -223,6 +220,73 @@ public class AkhiPharmacyGUI implements ActionListener {
     }
 
     /**
+     * Provides graphical customer management.
+     */
+    private void manageCustomers() {
+
+        String[] options = {
+            "Add Customer",
+            "View Customers",
+            "Edit Customer",
+            "Delete Customer",
+            "Back"
+        };
+
+        int choice = JOptionPane.showOptionDialog(
+            frame,
+            "Choose a customer management option:",
+            "Customer Management",
+            JOptionPane.DEFAULT_OPTION,
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0]
+        );
+
+        switch (choice) {
+
+            case 0:
+                addCustomer();
+                break;
+
+            case 1:
+                viewCustomers();
+                break;
+
+            case 2:
+                editCustomer();
+                break;
+
+            case 3:
+                deleteCustomer();
+                break;
+
+            default:
+                break;
+        }
+    }
+
+	private void deleteCustomer() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	private void editCustomer() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	private void viewCustomers() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	private void addCustomer() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	/**
      * Adds a new pharmacy product.
      */
     private void addProduct() {
