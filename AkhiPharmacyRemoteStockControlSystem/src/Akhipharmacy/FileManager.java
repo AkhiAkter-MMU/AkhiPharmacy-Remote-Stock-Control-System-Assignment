@@ -3,6 +3,9 @@ package Akhipharmacy;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.File;
 import java.util.ArrayList;
 
 /**
@@ -222,7 +225,74 @@ public class FileManager {
         return values;
     }
     
-    
+    /**
+     * Loads the pharmacy product from products.csv.
+     *
+     * @return restored Product object, or null if no product exists
+     * @throws IOException if the file cannot be read correctly
+     */
+    public static Product loadProduct() throws IOException {
+
+        File file = new File("products.csv");
+
+        // A missing file is normal on the first run.
+        if (!file.exists()) {
+            return null;
+        }
+
+        try (BufferedReader reader =
+                new BufferedReader(new FileReader(file))) {
+
+            // Skip the column headings.
+            reader.readLine();
+
+            String line = reader.readLine();
+
+            if (line == null) {
+                return null;
+            }
+
+            try {
+
+                ArrayList<String> values = parseCSV(line);
+
+                if (values.size() != 5) {
+                    throw new IOException(
+                        "Invalid product record format."
+                    );
+                }
+
+                int productId = Integer.parseInt(values.get(0));
+                String productName = values.get(1);
+                String category = values.get(2);
+                double price = Double.parseDouble(values.get(3));
+                int quantity = Integer.parseInt(values.get(4));
+
+                Product product = new Product(
+                    productId,
+                    productName,
+                    category,
+                    price,
+                    quantity
+                );
+
+                // The current application stores one product.
+                if (reader.readLine() != null) {
+                    throw new IOException(
+                        "More than one product record was found."
+                    );
+                }
+
+                return product;
+
+            } catch (IllegalArgumentException e) {
+
+                throw new IOException(
+                    "Invalid product data: " + e.getMessage(), e
+                );
+            }
+        }
+    }
     
     
 }  // End of FileManager class
