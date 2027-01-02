@@ -27,6 +27,9 @@ public class Main {
 
 	public static void main(String[] args) {
 		
+		// Store pharmacy orders.
+	    ArrayList<Order> orders = new ArrayList<>();
+		
 		System.out.println(
 			    "Working directory: " + System.getProperty("user.dir"));
 		
@@ -52,12 +55,18 @@ public class Main {
 
 		// Add two units of the product to the order.
 		testOrder.addProduct(testProduct, 2);
+		
+		// Add the order to the list.
+		orders.add(testOrder);
 
 		// Display the order details.
 		testOrder.displayOrder();	
 		
 		// Stores the registered pharmacy customers.
-		ArrayList<Customer> customer = new ArrayList<>();
+		ArrayList<Customer> customers = new ArrayList<>();
+
+		// Add the customer to the list.
+		customers.add(testCustomer);
 		
 		
         // Create an example pharmacy product.
@@ -70,12 +79,10 @@ public class Main {
 		// Scanner allows the user to enter information.
 		Scanner scanner = new Scanner(System.in);
 		
-		//Temporary open customer management for testing.
-		customerMenu(scanner, customer);
 		
 		
-		// Stores all registered pharmacy customers.
-		ArrayList<Customer> customers = new ArrayList<Customer>();
+		
+		
 		
 		
 		
@@ -232,7 +239,7 @@ public class Main {
 
                     try {
 
-                    	ArrayList<Order> orders = new ArrayList<>();
+                    	
 						FileManager.saveAll(medicine,customers,orders);
 
                         System.out.println(
@@ -266,7 +273,7 @@ public class Main {
 		// Save pharmacy records before closing the application.
 		try {
 
-			ArrayList<Order> orders = new ArrayList<>();
+			
 			
 			
 			FileManager.saveAll(
@@ -292,10 +299,6 @@ public class Main {
 
 	} // End of main() method
 	
-	 private static void customerMenu(Scanner scanner, ArrayList<Customer> customers) {
-		// TODO Auto-generated method stub
-		
-	}
 
 	 /**
      * Reads an integer safely from the keyboard.
@@ -367,9 +370,7 @@ public class Main {
      * @param scanner Scanner used for keyboard input
      * @param customers list of registered customers
      */
-    public static void customerMenu1(
-            Scanner scanner,
-            ArrayList<Customer> customers) {
+    public static void customerMenu(Scanner scanner,ArrayList<Customer> customers) {
 
         int customerChoice = 0;
 
@@ -609,11 +610,10 @@ public class Main {
                     break;
 
                 case 6:
+                	
+                	System.out.println("Returning to the main menu...");
 
-                    System.out.println("Thank you for using AkhiPharmacy.");
-                    System.out.println("Application closed.");
-
-                    break;
+                	    break;
 
                 default:
 
@@ -624,32 +624,9 @@ public class Main {
 
         } while (customerChoice != 6);
         
-     // Save pharmacy records before closing the application.
-        try {
 
-            ArrayList<Order> orders = new ArrayList<>();
-
-            Product medicine = null;
-			FileManager.saveAll(
-                medicine,
-                customers,
-                orders
-            );
-
-            System.out.println(
-                "Pharmacy records saved successfully!"
-            );
-
-        } catch (IOException e) {
-
-            System.out.println(
-                "Unable to save pharmacy records: " + e.getMessage()
-            );
-        }
-
-        // Close the Scanner when the application finishes.
-        scanner.close();
         
     } // End of cusromerMenu() method.
+    
     
 } // End of Main class

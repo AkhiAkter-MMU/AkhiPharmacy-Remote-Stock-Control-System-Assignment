@@ -199,9 +199,9 @@ public class Order {
 		}
 
 
-		public String getOrderId() {
+		public int getOrderId() {
 			// TODO Auto-generated method stub
-			return null;
+			return orderId;
 		}
 		
 }
