@@ -45,6 +45,48 @@ public class AkhiPharmacyGUI implements ActionListener {
      * Creates and displays the GUI.
      */
     public AkhiPharmacyGUI() {
+    	
+    	// Initialise the application data.
+    	customers = new ArrayList<Customer>();
+    	orders = new ArrayList<Order>();
+    	medicine = null;
+
+    	// Load saved records before displaying the GUI.
+    	try {
+
+    	    Product loadedProduct = FileManager.loadProduct();
+
+    	    ArrayList<Customer> loadedCustomers =
+    	        FileManager.loadCustomers();
+
+    	    ArrayList<Order> loadedOrders =
+    	        FileManager.loadOrders(
+    	            loadedCustomers,
+    	            loadedProduct
+    	        );
+
+    	    medicine = loadedProduct;
+    	    customers = loadedCustomers;
+    	    orders = loadedOrders;
+
+    	    System.out.println(
+    	        "AkhiPharmacy records loaded successfully."
+    	    );
+
+    	} catch (IOException e) {
+
+    	    JOptionPane.showMessageDialog(
+    	        null,
+    	        "Unable to load saved records: " + e.getMessage(),
+    	        "File Loading Error",
+    	        JOptionPane.ERROR_MESSAGE
+    	    );
+
+    	    // Stop construction to avoid overwriting damaged records.
+    	    throw new IllegalStateException(
+    	        "Unable to initialise AkhiPharmacy.", e
+    	    );
+    	}
 
         frame = new JFrame(
             "AkhiPharmacy Remote Stock Control System"
@@ -114,6 +156,9 @@ public class AkhiPharmacyGUI implements ActionListener {
         informationPanel.add(productLabel);
 
         frame.add(informationPanel, BorderLayout.SOUTH);
+        
+     // Display the loaded product information.
+        updateProductDisplay();
 
         // Display the window.
         frame.setVisible(true);
