@@ -77,7 +77,51 @@ public class Main {
         
 		
 		// Scanner allows the user to enter information.
-		Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
+
+     // Create empty collections.
+     ArrayList<Customer> customers1 = new ArrayList<Customer>();
+
+     ArrayList<Order> orders1 = new ArrayList<Order>();
+
+     Product medicine1 = null;
+
+     // Restore records from CSV files.
+     try {
+
+         Product loadedProduct = FileManager.loadProduct();
+
+         ArrayList<Customer> loadedCustomers =
+             FileManager.loadCustomers();
+
+         ArrayList<Order> loadedOrders =
+             FileManager.loadOrders(
+                 loadedCustomers,
+                 loadedProduct
+             );
+
+         // Update the application only after loading succeeds.
+         medicine1 = loadedProduct;
+         customers1 = loadedCustomers;
+         orders1 = loadedOrders;
+
+         System.out.println(
+             "AkhiPharmacy records loaded successfully."
+         );
+
+     } catch (IOException e) {
+
+         System.out.println(
+             "Unable to load saved records: " + e.getMessage()
+         );
+
+         System.out.println(
+             "The application will close to protect existing data."
+         );
+
+         scanner.close();
+         return;
+     }
 		
 		
 		
@@ -156,11 +200,11 @@ public class Main {
                     // Create a new product.
                     try {
 
-                        medicine = new Product(productId,productName,category,price,quantity);
+                        medicine1 = new Product(productId,productName,category,price,quantity);
 
                         System.out.println("Product added successfully!");
 
-                        medicine.displayProduct();
+                        medicine1.displayProduct();
 
                     } catch (IllegalArgumentException e) {
 
@@ -180,13 +224,13 @@ public class Main {
                     System.out.println("\n*** EDIT PRODUCT ***");
 
                     // Check whether a product exists.
-                    if (medicine == null) {
+                    if (medicine1 == null) {
                         System.out.println("No product available to edit.");
                         break;
                     }
 
                     System.out.println("Current product details:");
-                    medicine.displayProduct();
+                    medicine1.displayProduct();
 
                     // Collect the updated product information.
                     System.out.print("Enter new Product Name: ");
@@ -202,10 +246,10 @@ public class Main {
                     // Validate all details before changing the product.
                     try {
 
-                        Product updatedMedicine = new Product(medicine.getProductId(),newName,newCategory,newPrice,newQuantity);
+                        Product updatedMedicine = new Product(medicine1.getProductId(),newName,newCategory,newPrice,newQuantity);
 
                         // Replace the old product only when validation succeeds.
-                        medicine = updatedMedicine;
+                        medicine1 = updatedMedicine;
 
                         System.out.println("Product updated successfully!");
 
@@ -230,7 +274,7 @@ public class Main {
 
                 case 5:
 
-                    customerMenu(scanner, customers);
+                    customerMenu(scanner, customers1);
                     break;
 
                 case 6:
@@ -240,7 +284,7 @@ public class Main {
                     try {
 
                     	
-						FileManager.saveAll(medicine,customers,orders);
+						FileManager.saveAll(medicine1,customers1,orders1);
 
                         System.out.println(
                             "Product, customer and order records saved successfully."
@@ -277,9 +321,9 @@ public class Main {
 			
 			
 			FileManager.saveAll(
-		        medicine,
-		        customers,
-		        orders
+		        medicine1,
+		        customers1,
+		        orders1
 		    );
 
 		    System.out.println(

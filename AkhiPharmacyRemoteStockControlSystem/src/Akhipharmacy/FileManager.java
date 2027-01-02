@@ -7,6 +7,8 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Handles saving AkhiPharmacy records to CSV files.
@@ -293,6 +295,224 @@ public class FileManager {
             }
         }
     }
+    
+    /**
+     * Loads registered customers from customers.csv.
+     *
+     * @return list of restored customers
+     * @throws IOException if customer records cannot be read
+     */
+    public static ArrayList<Customer> loadCustomers()
+            throws IOException {
+
+        ArrayList<Customer> customers = new ArrayList<Customer>();
+
+        File file = new File("customers.csv");
+
+        if (!file.exists()) {
+            return customers;
+        }
+
+        try (BufferedReader reader =
+                new BufferedReader(new FileReader(file))) {
+
+            // Skip the header.
+            reader.readLine();
+
+            String line;
+            int lineNumber = 1;
+
+            while ((line = reader.readLine()) != null) {
+
+                lineNumber++;
+
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                try {
+
+                    ArrayList<String> values = parseCSV(line);
+
+                    if (values.size() != 4) {
+                        throw new IllegalArgumentException(
+                            "Incorrect number of columns."
+                        );
+                    }
+
+                    int customerId =
+                        Integer.parseInt(values.get(0));
+
+                    // Prevent duplicate customer IDs.
+                    for (Customer existing : customers) {
+
+                        if (existing.getCustomerId() == customerId) {
+
+                            throw new IllegalArgumentException(
+                                "Duplicate customer ID: " + customerId
+                            );
+                        }
+                    }
+
+                    Customer customer = new Customer(
+                        customerId,
+                        values.get(1),
+                        values.get(2),
+                        values.get(3)
+                    );
+
+                    customers.add(customer);
+
+                } catch (IllegalArgumentException e) {
+
+                    throw new IOException(
+                        "Invalid customer record at line "
+                        + lineNumber + ": " + e.getMessage(), e
+                    );
+                }
+            }
+        }
+
+        return customers;
+    }
+    
+    /**
+     * Loads customer orders from orders.csv.
+     *
+     * Reconnects each order to its customer and product.
+     *
+     * @param customers list of restored customers
+     * @param medicine restored pharmacy product
+     * @return list of restored orders
+     * @throws IOException if order records are invalid
+     */
+    public static ArrayList<Order> loadOrders(
+            ArrayList<Customer> customers,
+            Product medicine) throws IOException {
+
+        ArrayList<Order> orders = new ArrayList<Order>();
+
+        Map<Integer, Order> orderMap = new HashMap<Integer, Order>();
+
+        File file = new File("orders.csv");
+
+        if (!file.exists()) {
+            return orders;
+        }
+
+        try (BufferedReader reader =
+                new BufferedReader(new FileReader(file))) {
+
+            reader.readLine();
+
+            String line;
+            int lineNumber = 1;
+
+            while ((line = reader.readLine()) != null) {
+
+                lineNumber++;
+
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                try {
+
+                    ArrayList<String> values = parseCSV(line);
+
+                    if (values.size() != 5) {
+                        throw new IllegalArgumentException(
+                            "Incorrect number of columns."
+                        );
+                    }
+
+                    int orderId =
+                        Integer.parseInt(values.get(0));
+
+                    int customerId =
+                        Integer.parseInt(values.get(1));
+
+                    String status = values.get(2);
+
+                    int productId =
+                        Integer.parseInt(values.get(3));
+
+                    int quantity =
+                        Integer.parseInt(values.get(4));
+
+                    // Find the customer associated with the order.
+                    Customer selectedCustomer = null;
+
+                    for (Customer customer : customers) {
+
+                        if (customer.getCustomerId() == customerId) {
+                            selectedCustomer = customer;
+                            break;
+                        }
+                    }
+
+                    if (selectedCustomer == null) {
+                        throw new IllegalArgumentException(
+                            "Customer " + customerId + " not found."
+                        );
+                    }
+
+                    // Check that the ordered product exists.
+                    if (medicine == null
+                            || medicine.getProductId() != productId) {
+
+                        throw new IllegalArgumentException(
+                            "Product " + productId + " not found."
+                        );
+                    }
+
+                    Order order = orderMap.get(orderId);
+
+                    if (order == null) {
+
+                        order = new Order(
+                            orderId,
+                            selectedCustomer
+                        );
+
+                        order.setStatus(status);
+
+                        orderMap.put(orderId, order);
+                        orders.add(order);
+
+                    } else {
+
+                        // All rows for an order must agree.
+                        if (order.getCustomer().getCustomerId()
+                                != customerId
+                                || !order.getStatus().equals(status)) {
+
+                            throw new IllegalArgumentException(
+                                "Conflicting details for order " + orderId
+                            );
+                        }
+                    }
+
+                    order.addProduct(medicine, quantity);
+
+                } catch (IllegalArgumentException e) {
+
+                    throw new IOException(
+                        "Invalid order record at line "
+                        + lineNumber + ": " + e.getMessage(), e
+                    );
+                }
+            }
+        }
+
+        return orders;
+    }
+
+	public static ArrayList<Order> loadOrders1(ArrayList<Customer> loadedCustomers, Product loadedProduct) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+    
     
     
 }  // End of FileManager class
